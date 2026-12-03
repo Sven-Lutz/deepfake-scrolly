@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wärst du getäuscht worden – mit Video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE spielerisch, aber genau: der Leser wird selbst zur Versuchsperson
+   IDEA der Fragebogen des Experiments, Schritt für Schritt, danach der Laborbericht mit den echten Daten
+   PICTURE ein Storyboard der Videoversion, die der Zufall zuteilt, und am Ende die eigene Antwort in der Verteilung der echten Gruppe
+   COLOUR dunkler Bildschirm in beiden Themes; Akzente aus der KIT-Palette: KIT-Grün für Aktionen und Auszeichnungen, KIT-Blau, KIT-Rot und KIT-Orange für die Antworten
+   TYPE Archivo 800 für Titel + Inter
+   LAYOUT eine ruhige Spalte bis 760px, Karten pro Schritt; am Handy gleich, nur enger */
+:root{color-scheme:dark;--bg:#002d4c;--ink:#eef3f7;--soft:#b3c4d3;--line:#1f4a6b;--card:#171b22;--well:#1f242d;--no:#00876c;--yes:#7f7f7f;--unsure:#4664aa;--kit:#00876c;--kitl:#4fc0a7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+.acard,.fcard,.limcard,.lcard,.ccard,.vcard,.defcard,.waf,.card,.why>div,.cost>div,.hv3>div,.lim>div,.take>div,.actors>div,details,.quote,.ans2,.defrow span,.btn,.opts button,.groups>div,.trust>div{--ink:#eef0f3;--soft:#a6aeb8;--line:#2a313b;color:var(--ink)}
+.defrow .res,.lim .plus,.btn.main,.opts button.pick{color:#fff}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,4.6vw,64px);max-width:14ch}
+h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:8px}
+p{margin:0 0 12px}
+a{color:inherit}
+.col{width:100%;max-width:1920px;margin:0 auto;padding:0 max(4vw,16px)}
+.col p,.sub{max-width:72ch}
+.hero{padding:clamp(14px,2.4vw,28px) 0 36px}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--bg);background:var(--ink);border-radius:999px;padding:6px 14px;margin-bottom:18px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--kit);font-style:normal}
+.hstage{position:relative;overflow:hidden;min-height:clamp(460px,44vw,600px);display:flex;align-items:center;color:#eef0f3}
+.himg{position:absolute;top:0;bottom:0;right:0;width:64%}
+.himg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hcap{position:absolute;z-index:2;left:20%;right:0;top:clamp(14px,3vw,34px);margin:0;text-align:center;font:800 clamp(22px,2.6vw,34px)/1.1 Archivo,sans-serif;color:#fff;letter-spacing:-.01em;max-width:none;text-shadow:0 2px 14px rgba(0,45,76,.85)}
+.hnote{position:absolute;z-index:2;left:20%;right:0;bottom:10px;margin:0;text-align:center;font-size:13px;color:#b3c4d3;max-width:none;text-shadow:0 1px 8px rgba(0,45,76,.9)}
+.himg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 0%,rgba(0,45,76,0) 26%),linear-gradient(0deg,var(--bg) 0%,rgba(0,45,76,0) 22%),linear-gradient(180deg,var(--bg) 0%,rgba(0,45,76,0) 12%)}
+.htext{position:relative;z-index:2;width:min(50%,600px);padding:clamp(24px,4vw,56px) 0}
+.htext h1{color:#fff}
+.htext p{font-size:clamp(17px,1.6vw,20px);color:#d3dde7;max-width:46ch;margin-top:16px}
+.htext .fine{font-size:13px;color:#a9bccc}
+.htext .badge{color:#002d4c;background:#fff}
+.htext .skipl{color:#d3dde7}
+.htext h1{max-width:16ch}
+.htext h1 span{display:block;font-size:clamp(17px,1.7vw,22px);line-height:1.35;font-weight:600;color:#d3dde7;max-width:36ch;margin-top:12px;letter-spacing:0}
+.start{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--kit);color:#fff;font:700 17px Inter,sans-serif;text-decoration:none;margin-top:14px}
+.skipl{display:inline-block;margin:14px 0 0 16px;color:var(--soft);font-size:15px}
+.fine{font-size:13px;color:var(--soft);margin-top:18px}
+.stage{padding:20px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-bottom:18px;position:relative;transition:opacity .4s}
+.card.locked{opacity:.4}
+.card.locked .act{pointer-events:none}
+.sn{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px}
+.sn b{color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr));gap:8px;margin-top:12px}
+.opts button,.btn{font:600 16px/1.2 Inter,sans-serif;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--well);color:var(--ink);cursor:pointer}
+.opts button:hover,.btn:hover{border-color:var(--kitl)}
+.opts button:focus-visible,.btn:focus-visible,.start:focus-visible{outline:3px solid var(--no);outline-offset:2px}
+.opts button.pick{background:var(--kit);color:#fff;border-color:var(--kit)}
+.opts.ans button[data-v=ja].pick{background:var(--yes);border-color:var(--yes);color:#fff}
+.opts.ans button[data-v=nein].pick{background:var(--no);border-color:var(--no);color:#fff}
+.opts.ans button[data-v=un].pick{background:var(--unsure);border-color:var(--unsure);color:#fff}
+.btn.main{background:var(--kit);color:#fff;border-color:var(--kit)}
+.lockmsg{font-size:14px;color:var(--soft);margin-top:10px}
+.card:not(.locked) .lockmsg{display:none}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.groups div{border:2px solid var(--line);border-radius:12px;padding:12px;text-align:center;transition:border-color .2s,background .2s,transform .2s}
+.groups b{display:block;font:800 22px/1.1 Archivo,sans-serif}
+.groups span{font-size:13px;color:var(--soft)}
+.groups div.hit{border-color:var(--kit);background:var(--well);transform:translateY(-3px)}
+.groups div.flash{border-color:var(--soft)}
+.youare{font-weight:600;min-height:1.6em}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24em),1fr));gap:14px;margin-top:12px}
+.frame{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px;align-items:center}
+.frame svg{width:100%;aspect-ratio:16/10;border-radius:10px;display:block;background:#05070a}
+.frame .tc{font-size:13px;color:var(--soft);display:block;margin-bottom:2px}
+.frame p{margin:0;font-size:16px}
+.wrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.ytl{font-size:14px;color:var(--soft);text-decoration:underline}
+.ytl[hidden]{display:none}
+.btn.yt{display:inline-flex;align-items:center;text-decoration:none;background:#fff;color:#151a21;border-color:#fff}
+.hfigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9em),1fr));gap:0;margin-top:4px;border-top:1px solid var(--line)}
+.hfigs div{padding:18px 18px 4px 0;color:#eef0f3}
+.hfigs div+div{padding-left:18px;border-left:1px solid var(--line)}
+.hfigs b{display:block;font:800 clamp(28px,3.4vw,40px)/1 Archivo,sans-serif;white-space:nowrap}
+.hfigs span{font-size:14px;color:#b3c4d3}
+@media(max-width:760px){.hstage{display:block;min-height:0}.himg{position:relative;width:100%;height:360px}.hcap,.hnote{left:0}.himg::before{background:linear-gradient(0deg,var(--bg) 0%,rgba(0,45,76,0) 40%)}.htext{width:100%;padding:8px 0 22px}.hfigs div,.hfigs div+div{padding:14px 10px 4px 0;border-left:0}}
+.fz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;margin-top:12px;align-items:stretch}
+.fz .take{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.waf{background:var(--card);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column}
+.wbox{display:flex;align-items:center;gap:22px;flex:1;margin:10px 0}
+.wgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;width:min(58%,280px);flex:none}
+.wgrid i{aspect-ratio:1;border-radius:3px}
+.wleg{display:grid;gap:12px;font-size:15px}
+.wleg div{display:grid;grid-template-columns:14px auto;column-gap:10px;align-items:center}
+.wleg s{width:14px;height:14px;border-radius:3px;text-decoration:none;grid-row:span 2}
+.wleg b{font:800 24px/1.1 Archivo,sans-serif;white-space:nowrap}
+.wleg span{color:var(--soft);font-size:14px}
+.wnote{font-size:13px;color:var(--soft);margin:0}
+@media(max-width:900px){.fz{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.fz .take{grid-template-columns:minmax(0,1fr)}.wbox{gap:14px}.wgrid{width:52%}.wleg b{font-size:19px}}
+.twcard{background:var(--card);border-radius:12px;padding:18px 20px;margin-top:12px}
+.twq{margin:0 0 14px;color:#eef0f3;font-size:16px}
+.tw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:14px;align-items:stretch}
+.xpost{background:#000;border:1px solid #2f3336;border-radius:16px;padding:12px 16px 8px;color:#e7e9ea;display:flex;flex-direction:column;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.xpost.hi{border-color:var(--kit)}
+.xlab{font-size:12px;font-weight:600;color:#71767b;margin-bottom:8px}
+.xpost.hi .xlab{color:#4fc0a7}
+.xh{display:flex;gap:10px;align-items:flex-start}
+.xav{width:40px;height:40px;border-radius:50%;background:#4664aa;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.xn{flex:1;font-size:15px;line-height:1.3;padding-top:2px}
+.xn b{color:#e7e9ea}
+.xn span{color:#71767b}
+.xdots{color:#71767b;letter-spacing:1px}
+.xt{margin:2px 0 12px 50px;font-size:15px;line-height:1.4;color:#e7e9ea}
+.xmedia{margin:0 0 10px 50px;max-width:600px;border:1px solid #2f3336;border-radius:16px;overflow:hidden}
+.xmedia svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.xact{display:flex;justify-content:space-between;margin:auto 0 0 50px;padding-top:4px;max-width:420px}
+.xa{color:#71767b;display:inline-flex;padding:6px}
+.xa svg{width:19px;height:19px}
+.xa.hot{color:#4fc0a7}
+.twn{margin:14px 0 0;font-size:13px;color:#a6aeb8}
+.defcard{background:var(--card);border-radius:12px;padding:clamp(18px,2.4vw,28px)}
+.defcard .sub{margin-bottom:0}
+.defcard .defrow span:not(.res){background:var(--well)}
+.vcard{background:var(--card);border-radius:12px;padding:clamp(18px,2.4vw,28px);margin-top:18px}
+.vcard .twcard{background:transparent;padding:0;margin-top:8px}
+.vcard .why>div{background:var(--well)}
+.vcard .sub{color:var(--soft)}
+.ccard{background:var(--card);border-radius:12px;padding:clamp(18px,2.4vw,28px);margin-top:18px}
+.ccard .cost>div{background:var(--well)}
+.ccard .quote{background:var(--well);margin-bottom:0}
+.lcard{background:var(--card);border-radius:12px;padding:clamp(18px,2.4vw,28px);margin-top:18px}
+.lcard .hv3>div{background:var(--well)}
+.lcard .ans2{background:var(--well);margin-bottom:0}
+.lcard .pick2{margin-bottom:10px}
+.limcard{background:var(--card);border-radius:12px;padding:clamp(18px,2.4vw,28px);margin-top:18px}
+.limcard .lim>div:not(.plus){background:var(--well)}
+.fcard{background:var(--card);border-radius:12px;padding:clamp(18px,2.4vw,28px);margin-top:18px}
+.fcard .waf,.fcard .take>div{background:var(--well)}
+.acard{background:var(--card);border-radius:12px;padding:clamp(18px,2.4vw,28px);margin-top:18px}
+.acard h3{font-size:22px;margin-bottom:12px}
+.acard .actors{margin:0}
+.acard .actors>div{background:var(--well)}
+.acard .actors>div{display:flex;gap:12px;align-items:flex-start}
+.aic{flex:none;width:42px;height:42px;border-radius:10px;background:rgba(0,135,108,.18);display:grid;place-items:center}
+.aic svg{width:24px;height:24px;fill:none;stroke:#4fc0a7;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.atx b{display:block}
+.acard .aq{background:var(--well);margin:18px 0 0}
+.lockph{border:2px dashed #2a313b;border-radius:12px;padding:22px;text-align:center;color:#a6aeb8;margin:6px 0 0;max-width:none}
+.card.locked .reveal{display:none}
+.card:not(.locked) .lockph{display:none}
+.ph{border:2px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--soft)}
+.q{font:800 clamp(22px,2.8vw,28px)/1.2 Archivo,Inter,sans-serif;margin:6px 0 4px}
+.result{border-color:var(--kit)}
+.verdict{font:800 clamp(22px,2.8vw,28px)/1.2 Archivo,Inter,sans-serif;margin-bottom:10px}
+.stk{display:grid;gap:12px;margin:16px 0}
+@media(min-width:1000px){.stage .card{padding:28px 32px}}
+.srow span{display:flex;justify-content:space-between;gap:8px;font-size:15px;margin-bottom:4px}
+.srow span em{font-style:normal;font-weight:700;white-space:nowrap}
+.sbar{position:relative;display:flex;height:36px;border-radius:6px;overflow:visible;gap:2px}
+.sbar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:14px;color:#fff;white-space:nowrap}
+.sbar i:first-child,.sbar i:last-child{border-radius:0}
+.sbar i.u{color:#fff}
+.sbar i.me{outline:3px solid var(--ink);outline-offset:2px;position:relative;z-index:1}
+.srow.mine span{font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft)}
+.key s{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;text-decoration:none}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.trust div{background:var(--well);border-radius:10px;padding:12px 14px}
+.trust b{display:block;font:800 22px/1.2 Archivo,sans-serif}
+.trust span{font-size:14px;color:var(--soft)}
+.report{padding:0 0 10px}
+.lab{font-size:14px;font-weight:700;color:var(--kitl);margin-bottom:8px}
+.hv3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:10px;margin:14px 0 22px}
+.hv3 div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline;background:var(--card);border-radius:12px;padding:14px 16px;border-left:5px solid var(--c)}
+.hv3 b{font:800 22px/1 Archivo,sans-serif;grid-row:span 2}
+.hv3 strong{font-size:16px}
+.hv3 span{font-size:15px;color:var(--soft)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+.chain span{border-radius:10px;padding:10px 14px;font-weight:600;font-size:15px;color:#fff}
+.chain i{font-style:normal;color:var(--soft);font-weight:800}
+.chain.c3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:10px}
+.c3>div{display:flex;justify-content:center;position:relative}
+.c3>div:not(:last-child)::after{content:"→";position:absolute;right:-5px;top:50%;transform:translate(50%,-50%);color:var(--soft);font-weight:800;font-size:18px}
+@media(max-width:640px){.c3>div:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-14px;transform:translateX(50%)}.chain.c3{gap:22px}}
+.quote{margin:22px 0;padding:20px 22px;border-left:5px solid var(--kit);background:var(--card);border-radius:0 12px 12px 0}
+.quote blockquote{margin:0;font:700 clamp(20px,2.4vw,24px)/1.3 Archivo,Inter,sans-serif}
+.quote figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.pick2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.pick2 .btn.pick{background:var(--kit);color:#fff;border-color:var(--kit)}
+.ans2{background:var(--well);border-radius:12px;padding:14px 16px;font-size:16px;display:none;margin-bottom:8px}
+.ans2.on{display:block}
+details{background:var(--card);border-radius:12px;padding:4px 18px;margin:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}
+details ul{margin:0 0 14px;padding-left:20px}
+details li{margin-bottom:8px;font-size:15px}
+.actors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.actors div{background:var(--card);border-radius:10px;padding:12px 14px;font-size:15px}
+.actors b{display:block}
+.final{font:800 clamp(26px,3.4vw,36px)/1.15 Archivo,Inter,sans-serif;margin:30px 0}
+.again{margin-bottom:30px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--soft)}
+.sub{color:var(--soft);max-width:62ch}
+h2.gap{margin-top:44px}
+.defrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px}
+.defrow span{border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px;background:var(--card)}
+.defrow .res{background:var(--kit);color:#fff;border-color:var(--kit)}
+.defrow i{font-style:normal;font-weight:800;color:var(--soft)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:10px;margin-top:12px}
+.why>div{background:var(--card);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column}
+.vg{font:800 clamp(22px,2.6vw,26px)/1.1 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin-bottom:8px}
+.vg em{font-style:normal;color:var(--kitl)}
+.why p{font-size:15px;flex:1;margin-bottom:8px}
+.why small,.cost small{font-size:13px;color:var(--soft)}
+.cost{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;margin-top:12px}
+.cost>div{background:var(--card);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.cost .end{border:2px solid var(--kit)}
+.cost .k{font-size:13px;font-weight:600;color:var(--soft)}
+.cost b{font:800 18px/1.2 Archivo,Inter,sans-serif}
+.cost p{font-size:14px;margin:0}
+.cost>em{align-self:center;font:800 22px/1 Archivo,sans-serif;font-style:normal;color:var(--soft)}
+.meter{display:grid;gap:3px;font-size:13px;color:var(--soft)}
+.meter i{display:block;height:10px;border-radius:3px}
+.mini{display:flex;gap:6px;flex-wrap:wrap}
+.mini span{border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.mini .hi{background:var(--kit);border-color:var(--kit);color:#fff}
+.lim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:10px;margin-top:12px}
+.lim>div{background:var(--card);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column}
+.lim b{margin-bottom:4px}
+.lim p{font-size:15px;flex:1;margin-bottom:8px}
+.lim .plus{background:var(--kit);color:#fff}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;border:1.5px solid var(--soft);color:var(--soft);border-radius:999px;padding:1px 9px}
+.lim .plus .tag{border-color:#fff;color:#fff}
+.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:10px;margin-top:12px}
+.take>div{display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:12px;padding:14px 16px}
+.take .n{font:800 30px/1.1 Archivo,sans-serif;white-space:nowrap}
+.take p{margin:0;font-size:15px}
+.take strong{display:block;font-size:16px;margin-bottom:2px}
+@media(max-width:700px){.cost{grid-template-columns:minmax(0,1fr)}.cost>em{transform:rotate(90deg);justify-self:center}}
+
+@media(max-width:900px){.actors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.actors{grid-template-columns:minmax(0,1fr)}.groups{grid-template-columns:minmax(0,1fr)}.frame{grid-template-columns:minmax(0,1fr)}.trust,.pick2{grid-template-columns:minmax(0,1fr)}}
+
+.viral{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,36px);margin-top:26px}
+.vnet{position:relative;max-width:720px;width:100%;margin:0 auto}
+.vnet canvas{display:block;width:100%;height:auto;aspect-ratio:1000/760}
+.viral h3{margin:0 0 14px}
+.viral .vcount{margin:0;max-width:none}
+.vcount b{display:block;font:800 clamp(40px,5vw,62px)/1 Archivo,sans-serif;color:#d9b866;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.vcount span{display:block;margin-top:6px;font-size:clamp(15px,1.6vw,18px);font-weight:600;color:var(--ink)}
+.viral .fine{margin:14px 0 0;max-width:46ch}
+@media(max-width:760px){.viral{grid-template-columns:minmax(0,1fr);gap:8px}.vnet{max-width:420px}}
+
+.glyph{height:96px;display:grid;align-content:center;border-radius:10px;background:#141820;padding:10px 14px;margin:-2px 0 14px}
+.glyph--race{gap:12px}
+.glyph--race span{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:6px}
+.glyph--race svg{width:22px;height:18px;display:block}
+.glyph--race .tx{font-size:18px;line-height:1;color:#a6aeb8;text-align:center}
+.glyph--race i{display:block;height:8px;border-radius:99px;background:#7f7f7f;transform-origin:left;animation:race 3.2s ease-out infinite}
+.glyph--race i.a{background:#4664aa;animation-name:race-fast}
+.glyph--race i.b{width:40%}
+@keyframes race{from{transform:scaleX(0)}90%,to{transform:scaleX(1)}}
+@keyframes race-fast{from{transform:scaleX(0)}20%,to{transform:scaleX(1)}}
+.glyph--rec{place-items:center;border:2px solid #3a4350;background:#0b0e12}
+.glyph--rec .rec{font:700 18px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#e06666;animation:blink 1.1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.glyph--known{grid-auto-flow:column;justify-content:center;align-items:center;gap:12px}
+.glyph--known .face{width:38px;height:46px;border-radius:45% 45% 40% 40%;background:#6d7887}
+.glyph--known .tick{font-size:30px;line-height:1;color:#4fc0a7;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.2);opacity:1}}
+.glyph--share{grid-template-columns:1fr 1fr;align-items:end;align-content:end;gap:6px 10px;padding-bottom:8px}
+.glyph--share .gcol{display:block;border-radius:4px 4px 0 0;transform-origin:bottom;animation:grow 2.4s ease-out infinite}
+.glyph--share .col--t{height:22px;background:#7f7f7f}
+.glyph--share .col--v{height:52px;background:#4664aa}
+.glyph--share .lbl{grid-column:1/-1;font-size:11px;text-align:center;color:#a6aeb8}
+@keyframes grow{from{transform:scaleY(0)}60%,to{transform:scaleY(1)}}
+
+.player{position:relative;aspect-ratio:16/9;width:100%;max-width:820px;margin-inline:auto;border-radius:12px;overflow:hidden;background:#0b0e12;border:1px solid #2a313b;margin-top:12px}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.pgate{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;text-align:center}
+.pgate .pplay{width:72px;height:72px;border-radius:50%;border:0;background:#fff;color:#002d4c;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(79,192,167,.18)}
+.pgate .pplay:hover{box-shadow:0 0 0 14px rgba(79,192,167,.28)}
+.pgate .pplay:focus-visible{outline:3px solid var(--kitl);outline-offset:4px}
+.pgate .pplay svg{width:28px;height:28px;margin-left:4px}
+.pgate b{font-size:17px}
+.pgate small{font-size:13px;color:#a6aeb8;max-width:44ch;line-height:1.45}
+.pgate .ph{color:#a6aeb8}
+.player #ythost{position:absolute;inset:0}
+.player .pgate{z-index:1;background:#0b0e12}
+.sbd{margin-top:14px}
+.sbd summary{cursor:pointer;font-weight:600;color:var(--kitl)}
+.sbd .board{margin-top:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.glyph *{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="col">
+<div class="hstage">
+<div class="himg"><canvas id="herodots" aria-hidden="true"></canvas><p class="hcap">2.005 Menschen wurden befragt.</p></div>
+<div class="htext">
+<div class="badge"><i></i>Versuchsperson Nr. 2.006</div>
+<h1>Deepfakes and Disinformation<span>Exploring the Impact of Synthetic Political Video on Deception, Uncertainty, and Trust in News</span></h1>
+<p>2.005 Menschen in Großbritannien haben bei diesem Experiment mitgemacht. Jetzt bist du dran: Beantworte fünf kurze Schritte wie die echten Teilnehmenden und vergleich dich dann mit ihnen.</p>
+<a class="start" href="#s1">Experiment starten</a><a class="skipl" href="#bericht">Direkt zum Ergebnis</a>
+<p class="fine">Nach Vaccari &amp; Chadwick (2020), Social Media + Society. Deine Antworten bleiben auf dieser Seite und werden nirgends gespeichert.</p>
+</div>
+</div>
+</div></header>
+
+<main class="stage"><div class="col">
+
+<section class="card" id="s1">
+<div class="sn"><b>Schritt 1 von 5</b> · Vor dem Video</div>
+<h3>Wie sehr vertraust du Nachrichten über Politik, die du auf Social Media siehst?</h3>
+<div class="opts act" id="pre">
+<button data-v="3">Sehr</button><button data-v="2">Etwas</button><button data-v="1">Wenig</button><button data-v="0">Gar nicht</button>
+</div>
+<p class="fine">Diese Frage stellten die Forscher allen vorher und nachher.</p>
+</section>
+
+<section class="card locked" id="s2">
+<div class="sn"><b>Schritt 2 von 5</b> · Zufall</div>
+<h3>Welche Version des Videos siehst du?</h3>
+<p>Im Experiment entschied der Zufall, wer welche Version sieht. So lassen sich die Gruppen fair vergleichen.</p>
+<div class="groups" id="groups">
+<div data-g="g4"><b>4 Sek.</b><span>nur die Beleidigung · 653 Personen</span></div>
+<div data-g="g26"><b>26 Sek.</b><span>ohne Auflösung · 683 Personen</span></div>
+<div data-g="gfull"><b>70 Sek.</b><span>mit Auflösung · 669 Personen</span></div>
+</div>
+<button class="btn main act" id="roll">Zufall entscheiden lassen</button>
+<p class="youare" id="youare" aria-live="polite"></p>
+<p class="lockmsg">Beantworte zuerst Schritt 1.</p>
+</section>
+
+<section class="card locked" id="s3">
+<div class="sn"><b>Schritt 3 von 5</b> · Video</div>
+<h3>Deine Version des Videos</h3>
+<div class="player" id="player"><div class="pgate"><span class="ph">Hier erscheint deine Version, sobald der Zufall entschieden hat.</span></div></div>
+<details class="sbd" id="sbd" open><summary>Szenen als Zeichnung</summary>
+<div class="board" id="board"><div class="ph">Hier erscheint deine Version, sobald der Zufall entschieden hat.</div></div>
+</details>
+<p class="fine">Die Teilnehmenden sahen das BuzzFeed-Video von 2018 und durften es einmal wiederholen. Die Start- und Endzeiten der Ausschnitte haben wir am YouTube-Video gemessen.</p>
+<div class="wrow"><button class="btn main act" id="watched">Gesehen, weiter</button><a class="ytl" id="ytlink" href="#" target="_blank" rel="noopener" hidden>Original auf YouTube</a></div>
+<p class="lockmsg">Erst nach Schritt 2.</p>
+</section>
+
+<section class="card locked" id="s4">
+<div class="sn"><b>Schritt 4 von 5</b> · Die entscheidende Frage</div>
+<div class="q">Hat Barack Obama Donald Trump jemals als „dipshit“ bezeichnet?</div>
+<div class="opts ans act" id="ans">
+<button data-v="ja">Ja</button><button data-v="nein">Nein</button><button data-v="un">Weiß nicht</button>
+</div>
+<p class="lockmsg">Erst nach Schritt 3.</p>
+</section>
+
+<section class="card result locked" id="s6">
+<div class="sn"><b>Auflösung</b></div>
+<p class="lockph">Die Auflösung erscheint, sobald du Schritt 4 beantwortet hast.</p>
+<div class="reveal">
+<div class="verdict">Obama hat das nie gesagt. Das Video ist ein Deepfake.</div>
+<p id="mymsg">Beantworte die Schritte oben, dann siehst du hier, wie du im Vergleich zu den echten Teilnehmenden abgeschnitten hast.</p>
+<div class="stk" id="stk"></div>
+<div class="key"><span><s style="background:var(--yes)"></s>Ja, getäuscht</span><span><s style="background:var(--unsure)"></s>Weiß nicht</span><span><s style="background:var(--no)"></s>Nein, richtig</span></div>
+</div>
+</section>
+
+<section class="card locked" id="s5">
+<div class="sn"><b>Schritt 5 von 5</b> · Nach der Auflösung</div>
+<h3>Und jetzt: Wie sehr vertraust du Nachrichten über Politik auf Social Media?</h3>
+<div class="opts act" id="post">
+<button data-v="3">Sehr</button><button data-v="2">Etwas</button><button data-v="1">Wenig</button><button data-v="0">Gar nicht</button>
+</div>
+<div class="trust" id="trust" hidden>
+<div><span>Dein Vertrauen vorher</span><b id="tpre"></b></div>
+<div><span>Dein Vertrauen nachher</span><b id="tpost"></b></div>
+</div>
+<p class="fine" id="tnote"></p>
+<p class="lockmsg">Erst nach der Auflösung.</p>
+</section>
+
+</div></main>
+
+<section class="report" id="bericht"><div class="col">
+
+<div class="defcard">
+<div class="lab">Was du gerade gesehen hast</div>
+<h2>Ein Deepfake</h2>
+<div class="defrow" aria-label="Definition Deepfake">
+<span>Gesicht und Mimik einer echten Person</span><i>+</i><span>nachgebaute Stimme</span><i>+</i><span>maschinelles Lernen</span><i>=</i><span class="res">ein Video von etwas, das nie gesagt wurde</span>
+</div>
+<p class="sub">Beim Obama-Video sprach der Komiker Jordan Peele, eine KI passte Obamas Gesicht an seine Worte an. BuzzFeed veröffentlichte es 2018 als Warnung.</p>
+</div>
+
+<div class="vcard">
+<h2>Warum gerade Videos so wirken</h2>
+<div class="twcard">
+<p class="twq">Dieselbe Nachricht, zweimal gepostet. Welchen Beitrag würdest du eher anklicken, liken oder teilen?</p>
+<div class="tw">
+<div class="xpost"><div class="xlab">nur Text</div><div class="xh"><span class="xav">N</span><div class="xn"><b>Nachrichten kompakt</b> <span>@nachrichten · 2 Std.</span></div><span class="xdots">···</span></div><p class="xt">Ex-Präsident Obama soll Trump in einer Videobotschaft beleidigt haben.</p><div class="xact"><span class="xa"><svg viewBox="0 0 24 24"><path d="M4 11.5c0-4 3.4-7 8-7s8 3 8 7-3.4 7-8 7c-1 0-2-.1-2.9-.4L5 20l1.1-3.6C4.8 15.1 4 13.4 4 11.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="xa"><svg viewBox="0 0 24 24"><path d="M7 7h9l-2.5-2.5M17 17H8l2.5 2.5M7 7v6M17 17v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="xa"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="xa"><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="xa xm"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span></div></div>
+<div class="xpost hi"><div class="xlab">mit Video</div><div class="xh"><span class="xav">N</span><div class="xn"><b>Nachrichten kompakt</b> <span>@nachrichten · 2 Std.</span></div><span class="xdots">···</span></div><p class="xt">Ex-Präsident Obama soll Trump in einer Videobotschaft beleidigt haben.</p><div class="xmedia" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#1b2430"/><rect x="30" y="26" width="52" height="88" rx="3" fill="#243041"/><path d="M95 180 C100 136 130 118 160 117 C190 118 220 136 225 180Z" fill="#2b3442"/><rect x="149" y="104" width="22" height="16" fill="#6d7887"/><ellipse cx="160" cy="74" rx="32" ry="40" fill="#7f8b9b"/><path d="M129 64 C131 36 189 36 191 64 C183 50 137 50 129 64Z" fill="#2b3442"/><circle cx="160" cy="90" r="22" fill="#000" opacity=".5"/><path d="M153 79 l20 11 -20 11z" fill="#fff"/><rect x="10" y="154" width="36" height="16" rx="3" fill="#000" opacity=".75"/><text x="28" y="166" text-anchor="middle" fill="#fff" font-size="10" font-family="Inter,sans-serif">0:26</text></svg></div><div class="xact"><span class="xa"><svg viewBox="0 0 24 24"><path d="M4 11.5c0-4 3.4-7 8-7s8 3 8 7-3.4 7-8 7c-1 0-2-.1-2.9-.4L5 20l1.1-3.6C4.8 15.1 4 13.4 4 11.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="xa hot"><svg viewBox="0 0 24 24"><path d="M7 7h9l-2.5-2.5M17 17H8l2.5 2.5M7 7v6M17 17v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="xa hot"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="xa"><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="xa xm"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span></div></div>
+</div>
+<p class="twn">Beiträge mit Bild oder Video werden häufiger geliked und geteilt. Im US-Wahlkampf 2016 bekamen Tweets von Trump und Clinton mit Bild oder Video deutlich mehr Likes und Retweets (Pancer &amp; Poole 2016). Die Beispielbeiträge sind erfunden.</p>
+</div>
+<p class="sub" style="margin-top:22px">Die Autoren nennen vier Gründe, warum visuelle Fälschungen gefährlicher sein könnten als falscher Text.</p>
+<div class="why">
+<div><div class="glyph glyph--race" aria-hidden="true"><span><svg viewBox="0 0 22 18"><rect x="1" y="1" width="20" height="16" rx="2" fill="#4664aa"/><circle cx="7" cy="6.5" r="2.2" fill="#eef3f7"/><path d="M2 16l6-6 4 4 3-3 5 5z" fill="#4fc0a7"/></svg><i class="a"></i></span><span><b class="tx">≡</b><i class="b"></i></span></div><div class="vg">Bild <em>&gt;</em> Wort</div><p>Gesehenes bleibt besser im Kopf als Gelesenes oder Gehörtes. Wir verarbeiten es schneller und mit weniger Mühe.</p><small>Graber 1990 · Stenberg 2006 · Prior 2013</small></div>
+<div><div class="glyph glyph--rec" aria-hidden="true"><span class="rec">● REC</span></div><div class="vg">sieht echt aus <em>=</em> ist echt?</div><p>Ton und Bild wirken wirklichkeitsnäher als Text. Diese Realismus-Heuristik macht falsche Bilder besonders überzeugend.</p><small>Sundar 2008 · Frenda et al. 2013</small></div>
+<div><div class="glyph glyph--known" aria-hidden="true"><span class="face"></span><span class="tick">✓</span></div><div class="vg">bekannt <em>→</em> glaubhaft</div><p>Ein vertrautes Gesicht und eine vertraute Stimme lassen auch eine falsche Aussage plausibel wirken.</p><small>Newman et al. 2015 · Berinsky 2017</small></div>
+<div><div class="glyph glyph--share" aria-hidden="true"><span class="gcol col--t"></span><span class="gcol col--v"></span><span class="lbl">Text · Video</span></div><div class="vg">Video <em>→</em> mehr Shares</div><p>Bilder und Videos werden in sozialen Netzwerken häufiger geteilt als Textbeiträge.</p><small>Goel et al. 2015 · Pancer &amp; Poole 2016</small></div>
+</div>
+<div class="viral" id="sv">
+<div class="vnet"><canvas id="vnet" width="1000" height="760" aria-hidden="true"></canvas></div>
+<div class="vside">
+<h3>So weit kam das Obama-Video</h3>
+<p class="vcount" aria-label="5 Millionen Aufrufe hatte das Original auf Facebook"><b id="vcount" aria-hidden="true">0</b><span aria-hidden="true">Aufrufe hatte das Original auf Facebook</span></p>
+<p class="fine">Dazu kamen über 83.000 Shares auf Facebook, über 5 Millionen Aufrufe auf YouTube und 4,75 Millionen auf Twitter (Vaccari &amp; Chadwick 2020, S. 1). Das Netz veranschaulicht die Verbreitung, es zeigt keine echten Daten.</p>
+</div>
+</div>
+
+</div>
+<div class="ccard">
+<h2>Wenn Prüfen teuer wird, wächst der Zweifel</h2>
+<div class="cost">
+<div><span class="k">1 · Die Grundlage</span><b>Information hat einen Preis</b><p>Bürger sind unsicher, wenn es zu viel Zeit, Mühe oder Wissen kostet, an verlässliche Informationen zu kommen.</p><small>Anthony Downs 1957</small></div>
+<em aria-hidden="true">→</em>
+<div><span class="k">2 · Was Deepfakes ändern</span><b>Ein Video ist kein Beweis mehr</b>
+<div class="meter"><span>Aufwand, ein Video zu prüfen: bisher</span><i style="width:18%;background:var(--kit)"></i><span>mit Deepfakes</span><i style="width:88%;background:#4664aa"></i></div><small>schematisch</small></div>
+<em aria-hidden="true">→</em>
+<div class="end"><span class="k">3 · Die Folge</span><b>„Ich weiß es nicht“</b><p>Höhere Kosten bedeuten mehr Unsicherheit. Viele sagen weder wahr noch falsch.</p><div class="mini"><span>Ja</span><span>Nein</span><span class="hi">Weiß nicht</span></div></div>
+</div>
+<figure class="quote">
+<blockquote>„Das Ziel ist …, den Informationsraum so zu vermüllen, dass das Publikum die Suche nach Wahrheit im Chaos aufgibt.“</blockquote>
+<figcaption>Peter Pomerantsev (2015) über russische Desinformation. Unsicherheit kann also auch Absicht sein.</figcaption>
+</figure>
+</div>
+
+<div class="lcard">
+<div class="lab">Der Laborbericht</div>
+<h2>Was die 2.005 Teilnehmenden zeigen</h2>
+<p class="sub">Drei Vermutungen, jeweils verglichen mit dem Video mit Auflösung.</p>
+<div class="hv3">
+<div style="--c:var(--yes)"><b>H1</b><strong>✗ Täuschende Clips täuschen mehr Menschen</strong><span>Nicht bestätigt: In allen Gruppen sagte etwa jeder Sechste Ja.</span></div>
+<div style="--c:var(--unsure)"><b>H2</b><strong>✓ Täuschende Clips verunsichern mehr Menschen</strong><span>Bestätigt: 35,1 und 36,9&nbsp;% „Weiß nicht“, mit Auflösung nur 27,5&nbsp;%.</span></div>
+<div style="--c:var(--no)"><b>H3</b><strong>✓ Unsicherheit senkt das Vertrauen</strong><span>Bestätigt: Wer unsicher war, vertraute Nachrichten auf Social Media danach weniger. Der Effekt ist klein.</span></div>
+</div>
+<div class="chain c3" aria-label="Wirkungskette: täuschender Clip, dadurch 8,5 Prozentpunkte mehr Unsichere, dadurch weniger Vertrauen"><div><span style="background:var(--yes)">Täuschender Clip</span></div><div><span style="background:var(--unsure)">+8,5 Pkt. Unsichere</span></div><div><span style="background:var(--kit)">weniger Vertrauen</span></div></div>
+
+<h3 style="margin-top:30px">Und du? Was macht so ein Video mit dir?</h3>
+<div class="pick2">
+<button class="btn" data-k="zyn">Ich glaube dann gar nichts mehr</button>
+<button class="btn" data-k="skep">Ich prüfe dann genauer, woher etwas kommt</button>
+</div>
+<div class="ans2" data-k="zyn">Das wäre <b>Zynismus</b>. Die Autoren sehen darin die eigentliche Gefahr: Menschen erwarten von Nachrichten keine Wahrheit mehr und wenden sich ab.</div>
+<div class="ans2" data-k="skep">Das wäre <b>Skepsis</b>. Sie kann vor Falschinformation schützen, ohne dass man Wahres übersieht, und ist für die Demokratie weit weniger problematisch.</div>
+</div>
+
+<div class="limcard">
+<h2>Was die Studie nicht zeigen kann</h2>
+<div class="lim">
+<div><b>Umfrage statt echtes Netz</b><p>Ein Video, ein Zeitpunkt. Keine Freunde, Algorithmen oder konkurrierenden Botschaften.</p><span class="tag">Übertragbarkeit</span></div>
+<div><b>Vorhandenes Deepfake</b><p>Die Beleidigung wirkt wenig glaubwürdig, der 26-s-Clip warnt am Anfang. Täuschung evtl. unterschätzt.</p><span class="tag">betrifft H1</span></div>
+<div><b>Keine Kontrollgruppe</b><p>Kein unverfängliches Video, nur täuschend gegen aufklärend.</p><span class="tag">Vergleich</span></div>
+<div><b>Das Wort „jemals“</b><p>Kann „Weiß nicht“ erhöhen, aber in allen Gruppen gleich.</p><span class="tag">Messung</span></div>
+<div><b>Vertrauen allgemein</b><p>Nicht pro Plattform gefragt, um den Fragebogen kurz zu halten.</p><span class="tag">Messung</span></div>
+<div><b>Keine Manipulationschecks</b><p>Deepfakes erkennt kaum jemand, Täuschung gibt kaum jemand zu.</p><span class="tag">Messung</span></div>
+<div><b>Keine Zufallsstichprobe</b><p>Online-Panel, das der Bevölkerung in Geschlecht, Alter und Bildung aber ähnelt.</p><span class="tag">Übertragbarkeit</span></div>
+<div class="plus"><b>Dafür spricht</b><p>Zufällige Zuteilung, große Stichprobe, kontrollierte Umgebung, Messung vor und nach dem Video.</p><span class="tag">Stärken</span></div>
+</div>
+</div>
+
+<div class="fcard">
+<div class="lab">Fazit</div>
+<h2>Was wir daraus lernen</h2>
+<div class="fz">
+<div class="waf">
+<h3>Hat Obama das je gesagt?</h3>
+<div class="wbox"><div class="wgrid" id="wgrid" role="img" aria-label="Von 100 Teilnehmenden sagten etwa 51 Nein, 16 Ja und 33 Weiß nicht"></div>
+<div class="wleg">
+<div><s style="background:var(--no)"></s><b>50,8&nbsp;%</b><span>Nein, richtig</span></div>
+<div><s style="background:var(--yes)"></s><b>16,0&nbsp;%</b><span>Ja, getäuscht</span></div>
+<div><s style="background:var(--unsure)"></s><b>33,2&nbsp;%</b><span>Weiß nicht</span></div>
+</div></div>
+<p class="wnote">Jedes Kästchen steht für 1&nbsp;% der 2.005 Teilnehmenden.</p>
+</div>
+<div class="take">
+<div><b class="n" style="color:#b3b3b3">16&nbsp;%</b><p><strong>Täuschung ist seltener als befürchtet.</strong> Nur jeder Sechste glaubte der Fälschung.</p></div>
+<div><b class="n" style="color:var(--unsure)">33&nbsp;%</b><p><strong>Unsicherheit ist das größere Problem.</strong> Jeder Dritte wusste nicht mehr, was er glauben soll.</p></div>
+<div><b class="n" style="color:#8aa3dc">↓</b><p><strong>Zweifel kostet Vertrauen.</strong> Wer unsicher bleibt, vertraut Nachrichten auf Social Media insgesamt weniger.</p></div>
+<div><b class="n" style="color:var(--kitl)">½</b><p><strong>Aufklärung hilft nur halb.</strong> Sie verringerte die Unsicherheit, nicht die Täuschung. Auch Faktenchecks stoßen hier an Grenzen.</p></div>
+</div>
+</div>
+</div>
+<div class="acard">
+<h3>Wer jetzt gefragt ist</h3>
+<div class="actors">
+<div><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="4" height="4"/><path d="M9.5 3v4M14.5 3v4M9.5 17v4M14.5 17v4M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg></span><span class="atx"><b>Tech-Firmen</b>KI auch zum Erkennen von Deepfakes nutzen</span></div>
+<div><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3M9.5 7.5h5M9.5 10.5h5M9.5 13.5h3"/></svg></span><span class="atx"><b>Plattformen</b>Teilen von Deepfakes erleichtern oder bremsen</span></div>
+<div><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M4 20.5h16M5.5 18v-6.5M10 18v-6.5M14 18v-6.5M18.5 18v-6.5M4 9.5h16"/></svg></span><span class="atx"><b>Politik</b>von harmlosen Chatbots bis zu gefälschten Videos</span></div>
+<div><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h13v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9.5a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg></span><span class="atx"><b>Journalismus</b>prüfen, abwägen, wann gewarnt wird</span></div>
+<div><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><circle cx="16.5" cy="9" r="2.4"/><path d="M15.5 14.2c3 .1 5 2.1 5 5.3"/></svg></span><span class="atx"><b>Bürger</b>Regeln fürs Erstellen und Teilen</span></div>
+<div><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 3h5M10.5 3v6L5 18.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5L13.5 9V3"/><path d="M7.5 15h9"/></svg></span><span class="atx"><b>Wissenschaft</b>klären, wie sich die Debatte verändert</span></div>
+</div>
+<figure class="quote aq">
+<blockquote>„Ein Volk, das nichts mehr glauben kann, kann sich keine Meinung bilden.“</blockquote>
+<figcaption>Hannah Arendt (1978), von den Autoren zitiert. Einem solchen Volk, so Arendt weiter, fehle nicht nur die Fähigkeit zu handeln, sondern auch zu denken und zu urteilen, und mit ihm könne man machen, was man wolle.</figcaption>
+</figure>
+</div>
+<p class="final">Deepfakes sind keine technische Spielerei. Dafür steht zu viel auf dem Spiel.</p>
+<button class="btn main again" id="again">Nochmal mit einer anderen Version</button>
+</div></section>
+
+<footer><div class="col">
+<p>Vaccari, C., &amp; Chadwick, A. (2020). Deepfakes and Disinformation: Exploring the Impact of Synthetic Political Video on Deception, Uncertainty, and Trust in News. <em>Social Media + Society, 6</em>(1). <a href="https://doi.org/10.1177/2056305120903408">doi.org/10.1177/2056305120903408</a></p>
+<p>Überarbeitete Fassung C (interaktiv). Alle Zahlen stammen aus der Studie. Texte und Grafiken wurden mit KI-Unterstützung erstellt. Die Szenen sind gezeichnet, Personen sind nicht realistisch dargestellt.</p>
+</div></footer>
+
+<script>
+{
+/* hero: generic speaker, right half breaking into pixels */
+/* Hero: 2.005 Punkte, aus der Team-Fassung „Das dritte Urteil“ (Particles.tsx). Sie treiben und formen dann ein KI-Gesicht (Halbton, 40 × 50). */
+{const cv=document.getElementById('herodots'),g=cv.getContext('2d'),box=cv.parentElement,N=2005,COLS=40,ROWS=50;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=2005;const rng=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const D=Array.from({length:N},()=>({x:rng(),y:rng(),d:rng(),p:rng()*6.283,fx:0,fy:0,tx:0,ty:0,r:1,fr:1,tr:1,c:[79,192,167],fc:[79,192,167],tc:[79,192,167]}));
+const order=D.map((_,i)=>i).sort((a,b)=>D[a].d-D[b].d);
+let W=0,H=0,lum=null,t0=0,raf=0,mode='drift',first=true;
+const LO=[79,192,167],HI=[238,243,247];
+function size(){const b=box.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),ow=W||1,oh=H||1;W=b.width;H=b.height;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+ if(first){D.forEach(d=>{d.x*=W;d.y*=H;});first=false;}else D.forEach(d=>{d.x*=W/ow;d.y*=H/oh;});}
+function put(d,x,y,c,r){d.fx=d.x;d.fy=d.y;d.fc=d.c;d.fr=d.r;d.tx=x;d.ty=y;d.tc=c;d.tr=r;}
+function aim(){const narrow=W<560;
+ if(mode==='face'&&lum){const cell=Math.min(H*(narrow?.66:.8)/ROWS,W*(narrow?.9:.62)/COLS),cx=narrow?W/2:W*.6,x0=cx-COLS/2*cell+cell/2,y0=H*(narrow?.85:.93)-ROWS*cell;
+  order.forEach((k,n)=>{const m=n<COLS*ROWS?n:0,l=Math.min(1,lum[m]*1.15);put(D[k],x0+(m%COLS)*cell,y0+Math.floor(m/COLS)*cell,LO.map((v,q)=>v+(HI[q]-v)*l),Math.max(.35,cell*.66*Math.pow(l,.85)));});return;}
+ const u=Math.min(W,H);D.forEach(d=>put(d,rng()*W,rng()*H,[79+rng()*100,150+rng()*70,170+rng()*60],u*(.0012+rng()*.0024)));}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,DUR=1500,SPREAD=900;
+function paint(now,done){g.clearRect(0,0,W,H);const el=now-t0,wob=mode==='drift'?12:0;
+ for(const d of D){const k=done?1:Math.max(0,Math.min(1,(el-d.d*SPREAD)/DUR)),e=ease(k),arc=done?0:Math.sin(e*Math.PI)*50;
+  d.x=d.fx+(d.tx-d.fx)*e+arc*Math.sin(d.p);d.y=d.fy+(d.ty-d.fy)*e+arc*Math.cos(d.p);d.r=d.fr+(d.tr-d.fr)*e;d.c=d.fc.map((v,q)=>v+(d.tc[q]-v)*e);
+  g.fillStyle='rgb('+(d.c[0]|0)+','+(d.c[1]|0)+','+(d.c[2]|0)+')';g.beginPath();g.arc(d.x+Math.sin(now/2600+d.p)*wob,d.y+Math.cos(now/3100+d.p)*wob,Math.max(.3,d.r),0,6.283);g.fill();}
+ return el>DUR+SPREAD;}
+function run(m){cancelAnimationFrame(raf);mode=m;aim();if(still){paint(0,true);return;}t0=performance.now();
+ const tick=now=>{const done=paint(now,false);if(!done||mode==='drift')raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);}
+const img=new Image();
+img.onload=()=>{try{const c=document.createElement('canvas');c.width=COLS;c.height=ROWS;const x=c.getContext('2d',{willReadFrequently:true});
+ x.drawImage(img,img.naturalWidth*.1,0,img.naturalWidth*.8,img.naturalHeight,0,0,COLS,ROWS);const px=x.getImageData(0,0,COLS,ROWS).data;
+ lum=Array.from({length:COLS*ROWS},(_,k)=>(.3*px[k*4]+.59*px[k*4+1]+.11*px[k*4+2])/255);}catch(e){lum=null;}
+ if(still)run('face');else setTimeout(()=>run('face'),900);};
+size();run('drift');img.src="data:image/jpeg;base64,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";
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();aim();cancelAnimationFrame(raf);if(mode==='face'){D.forEach(d=>{d.x=d.tx;d.y=d.ty;d.r=d.tr;d.c=d.tc;});paint(0,true);}else run('drift');},150);});
+box.addEventListener('click',()=>{if(mode==='face'&&!still){run('drift');setTimeout(()=>run('face'),1400);}});}
+
+{const wg=document.getElementById('wgrid');if(wg)wg.innerHTML=Array.from({length:100},(_,i)=>'<i style="background:var(--'+(i<51?'no':i<67?'yes':'unsure')+')"></i>').join('');}
+const st={pre:null,g:null,w:false,a:null,post:null};
+const $=id=>document.getElementById(id);
+const L=['Gar nicht','Wenig','Etwas','Sehr'];
+const G={g4:{name:'4-Sekunden-Clip',n:653,d:[14.9,35.1,50.1]},g26:{name:'26-Sekunden-Clip',n:683,d:[16.4,36.9,46.7]},gfull:{name:'volles Video mit Auflösung',n:669,d:[16.9,27.5,55.6]}};
+const de=v=>v.toFixed(1).replace('.',',');
+
+function person(x,hair,skin){return '<path d="M'+(x-70)+' 200 C'+(x-62)+' 150 '+(x-30)+' 134 '+x+' 133 C'+(x+30)+' 134 '+(x+62)+' 150 '+(x+70)+' 200Z" fill="#2b3442"/><rect x="'+(x-12)+'" y="118" width="24" height="18" fill="'+skin+'"/><ellipse cx="'+x+'" cy="82" rx="38" ry="46" fill="'+skin+'"/><path d="M'+(x-37)+' 70 C'+(x-34)+' 34 '+(x+34)+' 34 '+(x+37)+' 70 C'+(x+28)+' 52 '+(x-28)+' 52 '+(x-37)+' 70Z" fill="'+hair+'"/><ellipse cx="'+(x-13)+'" cy="82" rx="4" ry="3" fill="#1b2430"/><ellipse cx="'+(x+13)+'" cy="82" rx="4" ry="3" fill="#1b2430"/><ellipse cx="'+x+'" cy="106" rx="9" ry="5" fill="#1b2430"/>';}
+function frameSVG(k){let h='<rect width="320" height="200" fill="#121820"/><rect x="24" y="30" width="56" height="90" rx="3" fill="#1d2735"/>';
+if(k==='reveal'){h+='<rect x="160" width="160" height="200" fill="#16202b"/>'+person(80,'#2b3442','#7f8b9b')+person(240,'#151a21','#a58a72')+'<line x1="160" y1="0" x2="160" y2="200" stroke="#eef0f3" stroke-width="2"/>';}
+else{h+=person(160,'#2b3442','#7f8b9b');}
+if(k==='insult')h+='<rect x="220" y="22" width="76" height="22" rx="4" fill="#7f7f7f"/><text x="258" y="38" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Inter,sans-serif">!</text>';
+if(k==='warn')h+='<rect x="0" y="176" width="320" height="24" fill="#df9b1b"/><text x="160" y="193" text-anchor="middle" fill="#121519" font-size="12" font-weight="700" font-family="Inter,sans-serif">Warnung vor Deepfakes</text>';
+return '<svg viewBox="0 0 320 200" aria-hidden="true">'+h+'</svg>';}
+/* YouTube-Ausschnitte je Gruppe (Sekunden). Am offiziellen Video gemessen (27.11.2026). */
+const YT_ID='cQ54GDm1eL0';
+const YT={g4:{s:22.2,e:26.3},g26:{s:0,e:26.3},gfull:{s:0,e:null}};
+
+/* Eingebettetes Video: erst nach Klick (Datenschutz), über youtube-nocookie.com, Ausschnitt je Gruppe. */
+let ytApi=null,ytP=null,ytTimer=0,ytRun=0;
+function loadYT(){if(ytApi)return ytApi;ytApi=new Promise((res,rej)=>{if(window.YT&&window.YT.Player)return res();const to=setTimeout(()=>rej(),12000);window.onYouTubeIframeAPIReady=()=>{clearTimeout(to);res();};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{clearTimeout(to);rej();};document.head.append(s);});ytApi.catch(()=>{ytApi=null;});return ytApi;}
+function stopYT(){ytRun++;clearInterval(ytTimer);if(ytP){try{ytP.destroy();}catch(e){}ytP=null;}}
+const segName=g=>{const c=YT[g];return c.e?(g==='g4'?'4-Sekunden':'26-Sekunden')+'-Ausschnitt ('+mmss(c.s)+' bis '+mmss(c.e)+')':'Ganzes Video';};
+function cover(html){const o=$('player').querySelector('.pgate');if(o)o.remove();if(html)$('player').insertAdjacentHTML('beforeend',html);}
+function gateHTML(g,again){return '<div class="pgate"><button class="pplay" id="pplay" aria-label="'+(again?'Nochmal abspielen':'Video laden und abspielen')+'"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button><b>'+(again?'Nochmal ansehen: ':'')+segName(g)+'</b>'+(again?'':'<small>Lädt das Video von YouTube (youtube-nocookie.com). Dabei werden Daten an Google übertragen.</small>')+'</div>';}
+function embed(g){stopYT();const run=ytRun,c=YT[g];$('player').innerHTML='<div id="ythost"><div id="ytslot"></div></div>';cover('<div class="pgate"><span class="ph">Video wird geladen …</span></div>');$('sbd').open=false;
+ const fail=()=>{if(run!==ytRun)return;stopYT();$('player').innerHTML='<div class="pgate"><b>Das Video lässt sich hier nicht abspielen.</b><small>Nutze den Link „Auf YouTube öffnen“ unter dem Player.</small></div>';$('sbd').open=true;};
+ loadYT().then(()=>{if(run!==ytRun)return;
+  const finish=()=>{clearInterval(ytTimer);if(run!==ytRun)return;ytP.pauseVideo();cover(gateHTML(g,true));$('pplay').addEventListener('click',play);};
+  const play=()=>{cover('');ytP.loadVideoById({videoId:YT_ID,startSeconds:c.s});watch();};
+  const watch=()=>{clearInterval(ytTimer);let begun=false;ytTimer=setInterval(()=>{if(run!==ytRun||!ytP){clearInterval(ytTimer);return;}const s=ytP.getPlayerState(),now=ytP.getCurrentTime();if(s===1)begun=true;if(begun&&(s===0||(c.e&&now>=c.e-.05)))finish();},50);};
+  ytP=new window.YT.Player('ytslot',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:YT_ID,playerVars:{rel:0,playsinline:1,iv_load_policy:3,controls:c.e?0:1,disablekb:c.e?1:0,start:Math.floor(c.s),origin:location.origin},events:{onReady:()=>{if(run!==ytRun)return;ytP.getIframe().title='Originalvideo von BuzzFeed auf YouTube';play();},onError:fail}});
+ }).catch(fail);}
+function showPlayer(g){stopYT();$('player').innerHTML=gateHTML(g);$('sbd').open=true;$('pplay').addEventListener('click',()=>embed(g));}
+const ytUrl=g=>'https://www.youtube.com/watch?v='+YT_ID+(YT[g].s?'&t='+Math.floor(YT[g].s)+'s':'');
+const mmss=x=>(x=Math.floor(x),Math.floor(x/60)+':'+String(x%60).padStart(2,'0'));
+const SB={
+g4:[['0:00–0:04','insult','Die Obama-Figur nennt Präsident Trump einen „dipshit“. Mehr nicht, kein Hinweis auf eine Fälschung.']],
+g26:[['0:00','speak','Die Obama-Figur sagt sinngemäß, Feinde könnten es so aussehen lassen, als würde jeder alles sagen.'],['… 0:26','insult','Dann nennt sie Präsident Trump einen „dipshit“. Das Video endet hier, ohne Auflösung.']],
+gfull:[['0:00','speak','Die Obama-Figur warnt sinngemäß, Feinde könnten es so aussehen lassen, als würde jeder alles sagen.'],['…','insult','Sie nennt Präsident Trump einen „dipshit“.'],['…','reveal','Geteiltes Bild: Der Komiker Jordan Peele spricht die Worte, das Obama-Gesicht ist am Computer erzeugt.'],['… 1:10','warn','Zum Schluss eine Warnung vor Deepfakes und der Aufruf, genauer zu prüfen, welchen Quellen man im Netz vertraut.']]};
+
+
+/* Verbreitungsnetz: übernommen aus der Team-Fassung „Das dritte Urteil“ (Network.tsx), in KIT-Braun. Illustration, keine Daten. */
+const viralGo=(()=>{const cv=document.getElementById('vnet'),g=cv.getContext('2d'),W=1000,H=760,CX=W/2,CY=H/2,N=12;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=77;const rng=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const ring=k=>{const a=k/N*Math.PI*2-Math.PI/2;return{a,x:CX+Math.cos(a)*205,y:CY+Math.sin(a)*178};};
+const nodes=[];const per=Math.max(22,Math.floor(2600/N));
+for(let k=0;k<N;k++){const r=ring(k);let front=[{x:r.x,y:r.y,a:r.a}],made=0;
+ for(let level=1;level<=6&&made<per;level++){const next=[];
+  for(const p of front){const kids=level===1?4:2+Math.floor(rng()*1.8);
+   for(let i=0;i<kids&&made<per;i++){const spread=Math.min(.9,Math.PI/N*2+.22);const a=r.a+(p.a-r.a)*.7+(rng()-.5)*2*spread;const d=18+rng()*34;
+    const x=p.x+Math.cos(a)*d*1.18,y=p.y+Math.sin(a)*d*.86;nodes.push({x,y,px:p.x,py:p.y,own:k,t:k*.12+level*.55+rng()*.5,s:1.5+rng()*2.6-level*.15});next.push({x,y,a});made++;}}
+  front=next;}}
+const dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;
+let t0=0,raf=0,on=false,vis=true;const cnt=document.getElementById('vcount');
+const fmt=n=>Math.round(n).toLocaleString('de-DE');
+function draw(now){const age=still?99:(now-t0)/1000;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+ for(let k=0;k<N;k++){const r=ring(k),u=Math.max(0,Math.min(1,(age-k*.12)/.5));g.strokeStyle='rgba(217,184,102,.9)';g.lineWidth=2.6;g.beginPath();g.moveTo(CX,CY);g.lineTo(CX+(r.x-CX)*u,CY+(r.y-CY)*u);g.stroke();}
+ g.globalCompositeOperation='lighter';
+ for(const d of nodes){const k=Math.max(0,Math.min(1,(age-d.t)/.5));if(k<=0)continue;
+  g.strokeStyle='rgba(199,158,70,'+(.42*k)+')';g.lineWidth=1;g.beginPath();g.moveTo(d.px,d.py);g.lineTo(d.px+(d.x-d.px)*k,d.py+(d.y-d.py)*k);g.stroke();
+  const fl=still?0:Math.max(0,1-(age-d.t-.4)*1.2),tw=.75+.25*Math.sin(now/400+d.x*.3);
+  g.fillStyle='rgba('+(167+60*fl)+','+(130+90*fl)+','+(46+150*fl)+','+((.8*tw+.2*fl)*k)+')';g.beginPath();g.arc(d.x,d.y,Math.max(.8,d.s)*(1+fl*1.3)*k,0,6.283);g.fill();
+  if(!still&&k===1){const u=(now/1600+d.t+d.x*.01)%2.4;if(u<1){g.fillStyle='rgba(255,244,214,'+(.9*(1-u))+')';g.beginPath();g.arc(d.px+(d.x-d.px)*u,d.py+(d.y-d.py)*u,1.7,0,6.283);g.fill();}}}
+ g.globalCompositeOperation='source-over';
+ g.strokeStyle='rgba(179,196,211,.12)';g.lineWidth=1.5;[[100,85],[205,178],[310,268]].forEach(([a,b])=>{g.beginPath();g.ellipse(CX,CY,a,b,0,0,6.283);g.stroke();});
+ if(!still)for(let w=0;w<3;w++){const u=(now/2600+w/3)%1;g.strokeStyle='rgba(217,184,102,'+(.28*(1-u))+')';g.lineWidth=2;g.beginPath();g.ellipse(CX,CY,34+u*330,34+u*270,0,0,6.283);g.stroke();}
+ const gl=g.createRadialGradient(CX,CY,4,CX,CY,70);gl.addColorStop(0,'rgba(217,184,102,.85)');gl.addColorStop(1,'rgba(167,130,46,0)');g.fillStyle=gl;g.beginPath();g.arc(CX,CY,70,0,6.283);g.fill();
+ g.fillStyle='#fff';g.beginPath();g.arc(CX,CY,26,0,6.283);g.fill();g.fillStyle='#002d4c';g.beginPath();g.moveTo(CX-8,CY-12);g.lineTo(CX+14,CY);g.lineTo(CX-8,CY+12);g.fill();
+ const p=still?1:Math.min(1,age/5.2);cnt.textContent=fmt(5e6*(1-Math.pow(1-p,3)));
+ if(on&&vis&&!still)raf=requestAnimationFrame(draw);}
+new IntersectionObserver(e=>{const was=vis;vis=e.some(x=>x.isIntersecting);if(on&&vis&&!was&&!still){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}}).observe(cv);
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();go();}},{threshold:.35}).observe(cv);
+function go(){if(on)return;on=true;t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}return go;})();
+function unlock(){$('s2').classList.toggle('locked',st.pre===null);$('s3').classList.toggle('locked',!st.g);$('s4').classList.toggle('locked',!st.w);$('s6').classList.toggle('locked',!st.a&&!st.skip);$('s5').classList.toggle('locked',!st.a);}
+function pickIn(box,key,next){box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st[key]=b.dataset.v;box.querySelectorAll('button').forEach(x=>x.classList.toggle('pick',x===b));unlock();render();if(next)setTimeout(()=>$(next).scrollIntoView({block:'start'}),250);}));}
+pickIn($('pre'),'pre','s2');pickIn($('ans'),'a','s6');pickIn($('post'),'post',null);
+
+const gEls=[...$('groups').children];
+$('roll').addEventListener('click',()=>{if(st.pre===null)return;const keys=['g4','g26','gfull'];const final=keys[Math.floor(Math.random()*3)];const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,steps=reduce?0:9;
+const tick=()=>{gEls.forEach(e=>e.classList.remove('hit','flash'));if(i<steps){gEls[i%3].classList.add('flash');i++;setTimeout(tick,90+i*12);}else{setGroup(final);}};tick();});
+function setGroup(g){st.g=g;st.w=false;st.a=null;st.post=null;gEls.forEach(e=>e.classList.toggle('hit',e.dataset.g===g));
+$('youare').textContent='Du bist in der Gruppe „'+G[g].name+'“, zusammen mit '+G[g].n+' echten Teilnehmenden.';
+$('board').innerHTML=SB[g].map(([t,k,c])=>'<div class="frame">'+frameSVG(k)+'<div><span class="tc">'+t+'</span><p>'+c+'</p></div></div>').join('');
+showPlayer(g);const yc=YT[g],yl=$('ytlink');yl.hidden=false;yl.href=ytUrl(g);yl.textContent=yc.e?('Auf YouTube öffnen ('+mmss(yc.s)+' bis '+mmss(yc.e)+')'):'Auf YouTube öffnen (ganzes Video)';
+['ans','post'].forEach(id=>$(id).querySelectorAll('button').forEach(b=>b.classList.remove('pick')));unlock();render();}
+$('watched').addEventListener('click',()=>{if(!st.g)return;st.w=true;unlock();$('s4').scrollIntoView({block:'start'});});
+
+function render(){const order=['g4','g26','gfull'];
+$('stk').innerHTML=order.map(g=>{const [y,u,n]=G[g].d,mine=g===st.g,ak=mine?st.a:null;return '<div class="srow'+(mine?' mine':'')+'"><span>'+(mine?'Deine Gruppe: ':'')+G[g].name+'<em>'+G[g].n+' Personen</em></span><div class="sbar"><i class="y'+(ak==='ja'?' me':'')+'" style="flex:0 0 '+y+'%;background:var(--yes)">'+de(y)+'</i><i class="u'+(ak==='un'?' me':'')+'" style="flex:0 0 '+u+'%;background:var(--unsure)">'+de(u)+'</i><i class="'+(ak==='nein'?'me':'')+'" style="flex:1 1 0;background:var(--no)">'+de(n)+'</i></div></div>';}).join('');
+if(st.g&&st.a){const [y,u,n]=G[st.g].d;const m={ja:'Du hast Ja gesagt, wie '+de(y)+' % deiner Gruppe. Kein Grund zur Scham: Deepfakes sind gemacht, um echt zu wirken.',nein:'Richtig! Du hast Nein gesagt, wie '+de(n)+' % deiner Gruppe.',un:'Du warst unsicher, wie '+de(u)+' % deiner Gruppe. Genau um diese Antwort geht es in der Studie.'};$('mymsg').textContent=m[st.a]+' Deine Antwort ist im Balken deiner Gruppe umrandet.';}
+if(st.pre!==null&&st.post!==null){$('trust').hidden=false;$('tpre').textContent=L[+st.pre];$('tpost').textContent=L[+st.post];const d=st.post-st.pre;$('tnote').textContent=(d<0?'Dein Vertrauen ist gesunken. ':d>0?'Dein Vertrauen ist gestiegen. ':'Dein Vertrauen ist gleich geblieben. ')+'In der Studie vertrauten Menschen, die unsicher waren, Nachrichten auf Social Media danach etwas weniger. Der Effekt war aber klein.';}}
+render();unlock();
+
+document.querySelectorAll('.pick2 .btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pick2 .btn').forEach(x=>x.classList.toggle('pick',x===b));document.querySelectorAll('.ans2').forEach(a=>a.classList.toggle('on',a.dataset.k===b.dataset.k));}));
+document.querySelector('a.skipl').addEventListener('click',()=>{st.skip=true;unlock();});
+$('again').addEventListener('click',()=>{st.g=null;st.w=false;st.a=null;st.post=null;gEls.forEach(e=>e.classList.remove('hit'));$('youare').textContent='';$('board').innerHTML='<div class="ph">Hier erscheint deine Version, sobald der Zufall entschieden hat.</div>';stopYT();$('ytlink').hidden=true;$('player').innerHTML='<div class="pgate"><span class="ph">Hier erscheint deine Version, sobald der Zufall entschieden hat.</span></div>';$('sbd').open=true;$('trust').hidden=true;$('tnote').textContent='';$('mymsg').textContent='Beantworte die Schritte oben, dann siehst du hier, wie du im Vergleich zu den echten Teilnehmenden abgeschnitten hast.';['ans','post'].forEach(id=>$(id).querySelectorAll('button').forEach(b=>b.classList.remove('pick')));unlock();render();$('s2').scrollIntoView({block:'start'});});
+}
+</script>
+</body>
+</html>
